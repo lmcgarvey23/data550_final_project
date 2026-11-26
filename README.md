@@ -5,7 +5,7 @@
 ## The Data / Project Overview
 This project describes patients in the UCI Heart Disease (Cleveland) dataset and examines how selected health characteristics (age, cholesterol, resting blood pressure, and maximum heart rate) differ between patients with and without heart disease. It uses descriptive statistics and visualizations to explore the data.
 
-The data come from the Heart Disease dataset available through the UCI Machine Learning Repository. The dataset contains information on 303 patients, including age, sex, chest pain type, resting blood pressure, cholesterol, maximum heart rate, and heart disease status.
+The data is from the Heart Disease dataset available through the UCI Machine Learning Repository. The dataset contains information on 303 patients, including age, sex, chest pain type, resting blood pressure, cholesterol, maximum heart rate, and heart disease status.
 
 ## Objectives
 The objectives of this analysis are to:
@@ -24,16 +24,23 @@ The objectives of this analysis are to:
 - `Makefile`: Builds the final report
 - `output/`: Generated tables and figures (created by `make`)
 
+## Synchronizing the Package Environment
+
+This project uses [renv](https://rstudio.github.io/renv/) to record the R package versions used to build the report. The packages are listed in `renv.lock`.
+
+To install the packages recorded in `renv.lock`, run the following in the Terminal from the project directory:
+  
+  ```bash
+make install
+```
+
+This runs `renv::restore()`, which installs the recorded package versions into a project-specific library. After it finishes, build the report with `make report`.
+
 ## Generating the Report
 
 1. Download or clone this repository.
 2. Open the project directory in RStudio.
-3. Install the required R packages:
-  
-  ```r
-install.packages(c("dplyr", "ggplot2", "knitr", "rmarkdown"))
-```
-
+3. Install the required R packages by running `make install` in the Terminal (see above).
 4. Run `make report` in the Terminal from the project directory.
 
 The final output is `report/final_report.html`.
