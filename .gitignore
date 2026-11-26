@@ -2,3 +2,11 @@
 .Rhistory
 .RData
 .Ruserdata
+.DS_Store
+renv/library/
+renv/staging/
+renv/cache/
+output/*.rds
+output/*.png
+report/final_report.html
+report/*_files/
