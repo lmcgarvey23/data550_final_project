@@ -1,7 +1,11 @@
-# Introduction
+# DATA550 Final Project
 
-## The Data
-The data used in this project come from the Heart Disease dataset available through the UCI Machine Learning Repository. The dataset contains information on 303 patients, including demographic and health-related characteristics such as age, sex, chest pain type, resting blood pressure, cholesterol, maximum heart rate, and heart disease status. The goal of this analysis is to describe the characteristics of the patients in the dataset and examine how selected health characteristics differ between patients with and without heart disease. I will use descriptive statistics and visualizations to explore the data.
+# Heart Disease and Patient Characteristics
+
+## The Data / Project Overview
+This project describes patients in the UCI Heart Disease (Cleveland) dataset and examines how selected health characteristics (age, cholesterol, resting blood pressure, and maximum heart rate) differ between patients with and without heart disease. It uses descriptive statistics and visualizations to explore the data.
+
+The data come from the Heart Disease dataset available through the UCI Machine Learning Repository. The dataset contains information on 303 patients, including age, sex, chest pain type, resting blood pressure, cholesterol, maximum heart rate, and heart disease status.
 
 ## Objectives
 The objectives of this analysis are to:
@@ -10,45 +14,44 @@ The objectives of this analysis are to:
 3. Compare selected health characteristics between the two groups.
 4. Visualize differences in age by heart disease status.
 
-## Repository structure
+## Repository Contents
 
-├── Makefile                      
-├── README.md
-├── code/
-│   ├── 01_clean_data.R          
-│   ├── 02_make_table.R         
-│   └── 03_make_figure.R         
-├── output/                       
-|   ├── class_counts.rds          
-│   ├── figure1_age_boxplot.png  
-│   ├── heart_clean.rds
-│   └── table1.rds
-└── report/
-    └── final_report.Rmd          
+- `data/processed.cleveland.data`: UCI Heart Disease (Cleveland) dataset
+- `code/01_clean_data.R`: Loads and prepares the data
+- `code/02_make_table.R`: Creates the formatted table (Table 1)
+- `code/03_make_figure.R`: Creates the figure (Figure 1)
+- `report/final_report.Rmd`: R Markdown report
+- `Makefile`: Builds the final report
+- `output/`: Generated tables and figures (created by `make`)
 
-# Code Description
+## Generating the Report
 
-`code/01_clean_data.R`
-- reads the raw data in `data/processed.cleveland.data`
-- adds descriptive column names
-- creates the two-level `heart_disease` variable from `num` (0 = "No heart disease", >0 = "Heart disease")
-- saves the cleaned data as `output/heart_clean.rds`
+1. Download or clone this repository.
+2. Open the project directory in RStudio.
+3. Install the required R packages:
+  
+  ```r
+install.packages(c("dplyr", "ggplot2", "knitr", "rmarkdown"))
+```
 
-`code/02_make_table.R` (**creates the required table**)
-- reads the cleaned data saved by `code/01_clean_data.R`
-- creates the overview table of patient counts and percentages by heart disease status
-- creates Table 1, the mean age, cholesterol, resting blood pressure, and maximum heart rate by heart disease status
-- saves the tables as `output/class_counts.rds` and `output/table1.rds`
+4. Run `make report` in the Terminal from the project directory.
 
-`code/03_make_figure.R` (**creates the required figure**)
-- reads the cleaned data saved by `code/01_clean_data.R`
-- makes Figure 1, a boxplot of age by heart disease status
-- saves the figure as `output/figure1_age_boxplot.png`
+The final output is `report/final_report.html`.
 
-`report/final_report.Rmd`
-- loads the tables and figure saved by the three scripts above
-- displays the overview table, Table 1, and Figure 1 with short descriptions
-- renders to `report/final_report.html`
+To delete all generated files, run `make clean`.
 
-`Makefile`
-- contains the rules that run each script in order and build the final report
+Note: knitting `report/final_report.Rmd` directly in RStudio will only work after `make report` has been run at least once, because the report loads tables and figures created by the scripts in `code/`.
+
+## Table and Figure
+
+**Table 1:** Created using `code/02_make_table.R`. It displays the number of patients and the mean age, cholesterol, resting blood pressure, and maximum heart rate by heart disease status.
+
+**Figure 1:** Created using `code/03_make_figure.R`. It compares the distribution of age between patients with and without heart disease using a boxplot.
+
+
+## Data Source
+
+UCI Machine Learning Repository, Heart Disease dataset:
+  https://archive.ics.uci.edu/dataset/45/heart+disease
+
+The data file has 303 rows and 14 comma-separated columns with no header (`age`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, `thal`, `num`). Missing values in `ca` and `thal` are coded as `?`.
