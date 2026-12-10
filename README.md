@@ -91,10 +91,4 @@ With Docker running, execute the following command from the project directory:
 make docker-run
 ```
 
-On Windows (Git Bash), use:
-
-```bash
-make docker-run-windows
-```
-
 This command runs the Docker container and generates the compiled report in the `report` directory as `report/final_report.html`. No local image build or R package installation is required.
