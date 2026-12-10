@@ -24,7 +24,7 @@ The data used in this project come from the Heart Disease dataset available thro
 
 # Data Overview
 ```{r, load-data}
-here::i_am("report/final_report.Rmd")
+here::i_am("final_report.Rmd")
 ```
 
 ```{r}

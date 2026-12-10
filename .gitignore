@@ -10,3 +10,4 @@ output/*.rds
 output/*.png
 report/final_report.html
 report/*_files/
+report/*.html
