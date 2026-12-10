@@ -13,9 +13,9 @@ RUN Rscript -e "renv::restore(prompt=FALSE)"
 RUN mkdir output
 COPY data data
 COPY code code
-COPY report report
+COPY final_report.Rmd .
 COPY Makefile .
 
-RUN mkdir final_report
+RUN mkdir report
 
-CMD make report && mv report/final_report.html final_report
+CMD ["sh", "-c", "make -B final_report.html && cp final_report.html report/"]

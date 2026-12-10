@@ -25,8 +25,8 @@ install:
 	Rscript -e "renv::restore(prompt = FALSE)"
 
 docker-build:
-	docker build --platform linux/amd64 -t YOUR-DOCKERHUB-USERNAME/data550-final .
+	docker build --platform linux/amd64 -t lmcgarvey23/data550_final_report .
 
 docker-run:
 	mkdir -p report
-	docker run --rm --platform linux/amd64 -v "$(CURDIR)/report:/project/report" lmcgarvey23/data550-final
+	docker run --rm --platform linux/amd64 -v "$(CURDIR)/report:/project/report" lmcgarvey23/data550_final_report
