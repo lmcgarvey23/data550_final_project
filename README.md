@@ -62,3 +62,39 @@ UCI Machine Learning Repository, Heart Disease dataset:
   https://archive.ics.uci.edu/dataset/45/heart+disease
 
 The data file has 303 rows and 14 comma-separated columns with no header (`age`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, `thal`, `num`). Missing values in `ca` and `thal` are coded as `?`.
+
+## Building the Docker Image
+
+To build the Docker image locally, run:
+
+```bash
+make docker-build
+```
+
+This is equivalent to:
+
+```bash
+docker build --platform linux/amd64 -t lmcgarvey23/data550_final_project .
+```
+
+## DockerHub
+
+The Docker image is available at:
+
+https://hub.docker.com/r/lmcgarvey23/data550_final_project
+
+## Generating the Report Using Docker
+
+With Docker running, execute the following command from the project directory:
+
+```bash
+make docker-run
+```
+
+On Windows (Git Bash), use:
+
+```bash
+make docker-run-windows
+```
+
+This command runs the Docker container and generates the compiled report in the `report` directory as `report/final_report.html`. No local image build or R package installation is required.
